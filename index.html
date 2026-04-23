@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Zero ao Seu Negócio de Chinelos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --laranja: #F97316;
+    --laranja-escuro: #C2410C;
+    --laranja-claro: #FED7AA;
+    --preto: #0F0F0F;
+    --branco: #FAFAFA;
+    --cinza: #F5F0EB;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Nunito’, sans-serif;
+background: var(–branco);
+color: var(–preto);
+overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+background: var(–preto);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 60px 20px;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: ‘’;
+position: absolute;
+width: 600px; height: 600px;
+background: radial-gradient(circle, rgba(249,115,22,0.25) 0%, transparent 70%);
+top: -100px; right: -100px;
+border-radius: 50%;
+}
+
+.hero::after {
+content: ‘’;
+position: absolute;
+width: 400px; height: 400px;
+background: radial-gradient(circle, rgba(249,115,22,0.15) 0%, transparent 70%);
+bottom: -50px; left: -50px;
+border-radius: 50%;
+}
+
+.badge {
+display: inline-block;
+background: var(–laranja);
+color: white;
+font-size: 12px;
+font-weight: 800;
+letter-spacing: 2px;
+text-transform: uppercase;
+padding: 8px 20px;
+border-radius: 50px;
+margin-bottom: 30px;
+animation: fadeDown 0.6s ease both;
+}
+
+.hero h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(52px, 10vw, 100px);
+line-height: 0.95;
+color: white;
+margin-bottom: 10px;
+animation: fadeDown 0.6s ease 0.1s both;
+}
+
+.hero h1 span {
+color: var(–laranja);
+display: block;
+}
+
+.hero-sub {
+font-size: clamp(16px, 2.5vw, 22px);
+color: rgba(255,255,255,0.7);
+max-width: 600px;
+margin: 20px auto 40px;
+line-height: 1.6;
+animation: fadeDown 0.6s ease 0.2s both;
+}
+
+.hero-sub strong { color: white; }
+
+.cta-btn {
+display: inline-block;
+background: var(–laranja);
+color: white;
+font-family: ‘Nunito’, sans-serif;
+font-size: 20px;
+font-weight: 900;
+padding: 20px 50px;
+border-radius: 100px;
+text-decoration: none;
+text-transform: uppercase;
+letter-spacing: 1px;
+transition: all 0.3s ease;
+box-shadow: 0 0 40px rgba(249,115,22,0.5);
+animation: pulse 2s infinite, fadeDown 0.6s ease 0.3s both;
+position: relative;
+z-index: 1;
+}
+
+.cta-btn:hover {
+background: var(–laranja-escuro);
+transform: translateY(-3px) scale(1.03);
+box-shadow: 0 0 60px rgba(249,115,22,0.7);
+}
+
+.price-tag {
+margin-top: 16px;
+color: rgba(255,255,255,0.5);
+font-size: 14px;
+animation: fadeDown 0.6s ease 0.4s both;
+}
+
+.price-tag strong { color: var(–laranja); font-size: 22px; }
+
+/* PROBLEMA */
+.problema {
+background: var(–cinza);
+padding: 80px 20px;
+text-align: center;
+}
+
+.section-label {
+font-size: 12px;
+font-weight: 800;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–laranja);
+margin-bottom: 16px;
+}
+
+.problema h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 6vw, 64px);
+line-height: 1.1;
+max-width: 700px;
+margin: 0 auto 40px;
+}
+
+.dores {
+display: flex;
+flex-wrap: wrap;
+gap: 16px;
+justify-content: center;
+max-width: 700px;
+margin: 0 auto;
+}
+
+.dor {
+background: white;
+border-left: 4px solid var(–laranja);
+padding: 16px 20px;
+border-radius: 0 12px 12px 0;
+text-align: left;
+font-size: 15px;
+font-weight: 700;
+flex: 1 1 280px;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.dor::before { content: ‘✗’; color: #EF4444; font-size: 18px; flex-shrink: 0; }
+
+/* O QUE É */
+.oque {
+padding: 80px 20px;
+max-width: 900px;
+margin: 0 auto;
+text-align: center;
+}
+
+.oque h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 6vw, 64px);
+margin-bottom: 20px;
+}
+
+.oque p {
+font-size: 18px;
+line-height: 1.8;
+color: #444;
+max-width: 680px;
+margin: 0 auto 40px;
+}
+
+/* BENEFÍCIOS */
+.beneficios {
+background: var(–preto);
+padding: 80px 20px;
+text-align: center;
+}
+
+.beneficios h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 6vw, 64px);
+color: white;
+margin-bottom: 50px;
+}
+
+.beneficios h2 span { color: var(–laranja); }
+
+.grid-beneficios {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 20px;
+max-width: 900px;
+margin: 0 auto;
+}
+
+.card-beneficio {
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(249,115,22,0.3);
+border-radius: 20px;
+padding: 32px 24px;
+text-align: left;
+transition: all 0.3s ease;
+}
+
+.card-beneficio:hover {
+background: rgba(249,115,22,0.1);
+border-color: var(–laranja);
+transform: translateY(-4px);
+}
+
+.icone { font-size: 36px; margin-bottom: 16px; }
+
+.card-beneficio h3 {
+color: white;
+font-size: 18px;
+font-weight: 800;
+margin-bottom: 8px;
+}
+
+.card-beneficio p {
+color: rgba(255,255,255,0.6);
+font-size: 14px;
+line-height: 1.6;
+}
+
+/* CONTEÚDO */
+.conteudo {
+padding: 80px 20px;
+max-width: 800px;
+margin: 0 auto;
+}
+
+.conteudo h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 6vw, 64px);
+text-align: center;
+margin-bottom: 10px;
+}
+
+.conteudo .section-label { text-align: center; }
+
+.lista-conteudo {
+margin-top: 40px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.item-conteudo {
+display: flex;
+align-items: flex-start;
+gap: 14px;
+background: var(–cinza);
+padding: 18px 20px;
+border-radius: 14px;
+font-size: 15px;
+font-weight: 700;
+transition: all 0.2s;
+}
+
+.item-conteudo:hover { background: var(–laranja-claro); }
+
+.check {
+width: 24px; height: 24px;
+background: var(–laranja);
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+color: white; font-size: 13px; flex-shrink: 0; margin-top: 1px;
+}
+
+/* DEPOIMENTOS */
+.depoimentos {
+background: var(–cinza);
+padding: 80px 20px;
+text-align: center;
+}
+
+.depoimentos h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 6vw, 64px);
+margin-bottom: 50px;
+}
+
+.grid-depoimentos {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+max-width: 960px;
+margin: 0 auto;
+}
+
+.card-depo {
+background: white;
+border-radius: 20px;
+padding: 28px;
+text-align: left;
+box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+border-top: 4px solid var(–laranja);
+}
+
+.estrelas { color: var(–laranja); font-size: 18px; margin-bottom: 14px; }
+
+.card-depo p {
+font-size: 15px;
+line-height: 1.7;
+color: #444;
+margin-bottom: 16px;
+font-style: italic;
+}
+
+.autor { font-weight: 800; font-size: 14px; color: var(–preto); }
+.autor span { color: var(–laranja); font-weight: 600; }
+
+/* PREÇO */
+.preco {
+background: var(–preto);
+padding: 80px 20px;
+text-align: center;
+}
+
+.preco h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 6vw, 64px);
+color: white;
+margin-bottom: 40px;
+}
+
+.box-preco {
+background: rgba(255,255,255,0.04);
+border: 2px solid var(–laranja);
+border-radius: 28px;
+padding: 50px 40px;
+max-width: 480px;
+margin: 0 auto;
+position: relative;
+overflow: hidden;
+}
+
+.box-preco::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 4px;
+background: linear-gradient(90deg, var(–laranja), #FBBF24);
+}
+
+.preco-de {
+color: rgba(255,255,255,0.4);
+font-size: 18px;
+text-decoration: line-through;
+margin-bottom: 4px;
+}
+
+.preco-por {
+color: white;
+font-size: 16px;
+margin-bottom: 8px;
+font-weight: 700;
+}
+
+.valor {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 88px;
+color: var(–laranja);
+line-height: 1;
+margin-bottom: 8px;
+}
+
+.valor sup { font-size: 36px; vertical-align: top; margin-top: 16px; display: inline-block; }
+
+.parcelado {
+color: rgba(255,255,255,0.5);
+font-size: 14px;
+margin-bottom: 30px;
+}
+
+.garantia {
+display: flex;
+align-items: center;
+gap: 10px;
+background: rgba(255,255,255,0.05);
+border-radius: 12px;
+padding: 14px 18px;
+margin-bottom: 28px;
+text-align: left;
+}
+
+.garantia span { font-size: 28px; }
+.garantia p { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.5; }
+.garantia p strong { color: white; display: block; margin-bottom: 2px; }
+
+.cta-btn-2 {
+display: block;
+background: linear-gradient(135deg, var(–laranja), #FBBF24);
+color: white;
+font-family: ‘Nunito’, sans-serif;
+font-size: 18px;
+font-weight: 900;
+padding: 20px 30px;
+border-radius: 100px;
+text-decoration: none;
+text-transform: uppercase;
+letter-spacing: 1px;
+transition: all 0.3s ease;
+box-shadow: 0 8px 30px rgba(249,115,22,0.4);
+}
+
+.cta-btn-2:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 40px rgba(249,115,22,0.6);
+}
+
+/* FAQ */
+.faq {
+padding: 80px 20px;
+max-width: 720px;
+margin: 0 auto;
+}
+
+.faq h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 6vw, 64px);
+text-align: center;
+margin-bottom: 40px;
+}
+
+.faq-item {
+border-bottom: 1px solid #E5E7EB;
+padding: 20px 0;
+cursor: pointer;
+}
+
+.faq-pergunta {
+font-size: 16px;
+font-weight: 800;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+}
+
+.faq-pergunta::after {
+content: ‘+’;
+font-size: 24px;
+color: var(–laranja);
+flex-shrink: 0;
+transition: transform 0.3s;
+}
+
+.faq-item.open .faq-pergunta::after { transform: rotate(45deg); }
+
+.faq-resposta {
+font-size: 15px;
+color: #555;
+line-height: 1.7;
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.4s ease, padding 0.3s;
+}
+
+.faq-item.open .faq-resposta {
+max-height: 200px;
+padding-top: 12px;
+}
+
+/* FOOTER CTA */
+.footer-cta {
+background: var(–laranja);
+padding: 70px 20px;
+text-align: center;
+}
+
+.footer-cta h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(40px, 7vw, 80px);
+color: white;
+line-height: 1;
+margin-bottom: 20px;
+}
+
+.footer-cta p {
+color: rgba(255,255,255,0.85);
+font-size: 18px;
+margin-bottom: 36px;
+max-width: 500px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.cta-btn-branco {
+display: inline-block;
+background: white;
+color: var(–laranja);
+font-family: ‘Nunito’, sans-serif;
+font-size: 18px;
+font-weight: 900;
+padding: 18px 48px;
+border-radius: 100px;
+text-decoration: none;
+text-transform: uppercase;
+letter-spacing: 1px;
+transition: all 0.3s ease;
+}
+
+.cta-btn-branco:hover {
+transform: translateY(-3px) scale(1.03);
+box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+footer {
+background: var(–preto);
+padding: 24px;
+text-align: center;
+color: rgba(255,255,255,0.3);
+font-size: 13px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeDown {
+from { opacity: 0; transform: translateY(-20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+0%, 100% { box-shadow: 0 0 40px rgba(249,115,22,0.5); }
+50% { box-shadow: 0 0 70px rgba(249,115,22,0.8); }
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="badge">🔥 E-book Digital · Acesso Imediato</div>
+  <h1>Do Zero ao Seu<span>Negócio de Chinelos</span></h1>
+  <p class="hero-sub">O guia completo para você <strong>começar a lucrar vendendo chinelos</strong> — sem experiência, sem loja física e com menos de R$500.</p>
+  <a href="SEhttps://dashboard.kiwify.com/" class="cta-btn">Quero Começar Agora →</a>
+  <p class="price-tag">Por apenas <strong>R$ 35,00</strong> · Acesso vitalício</p>
+</section>
+
+<!-- PROBLEMA -->
+
+<section class="problema reveal">
+  <p class="section-label">Isso soa familiar?</p>
+  <h2>Cansado de trabalhar muito e ganhar pouco?</h2>
+  <div class="dores">
+    <div class="dor">Salário que não cobre as contas no fim do mês</div>
+    <div class="dor">Sem tempo para a família por causa do emprego</div>
+    <div class="dor">Medo de começar um negócio sem saber por onde ir</div>
+    <div class="dor">Tentou outras rendas extras e não deu certo</div>
+  </div>
+</section>
+
+<!-- O QUE É -->
+
+<section class="oque reveal">
+  <p class="section-label">A solução</p>
+  <h2>Um negócio simples que qualquer pessoa pode começar</h2>
+  <p>Chinelo é o produto mais consumido do Brasil. Todo mundo usa, todo mundo compra — e você pode lucrar com isso <strong>vendendo pelo WhatsApp, Instagram ou marketplaces</strong>, sem precisar de loja física, sem experiência e investindo menos de R$500.</p>
+  <p>Esse e-book te mostra o caminho completo: de onde comprar, como precificar, como vender e como crescer.</p>
+</section>
+
+<!-- BENEFÍCIOS -->
+
+<section class="beneficios reveal">
+  <h2>O que você vai <span>aprender</span></h2>
+  <div class="grid-beneficios">
+    <div class="card-beneficio">
+      <div class="icone">💰</div>
+      <h3>Como calcular seu lucro</h3>
+      <p>Fórmula simples de precificação para garantir margem de 150% a 200% em cada venda.</p>
+    </div>
+    <div class="card-beneficio">
+      <div class="icone">📱</div>
+      <h3>Como vender pelo WhatsApp</h3>
+      <p>Mensagens prontas para usar, estratégias de catálogo e como atrair clientes sem gastar com anúncio.</p>
+    </div>
+    <div class="card-beneficio">
+      <div class="icone">🏭</div>
+      <h3>Fornecedores verificados</h3>
+      <p>Lista exclusiva com contatos de fornecedores confiáveis de Nova Serrana — MG, direto da fonte.</p>
+    </div>
+    <div class="card-beneficio">
+      <div class="icone">📈</div>
+      <h3>Como crescer rápido</h3>
+      <p>Estratégias para reinvestir o lucro, diversificar produtos e escalar seu negócio aos poucos.</p>
+    </div>
+    <div class="card-beneficio">
+      <div class="icone">🎯</div>
+      <h3>Sua própria marca</h3>
+      <p>Como criar uma identidade profissional com logo grátis no Canva e transmitir confiança aos clientes.</p>
+    </div>
+    <div class="card-beneficio">
+      <div class="icone">🤝</div>
+      <h3>Fidelização de clientes</h3>
+      <p>Programas de fidelidade, pós-venda e como transformar um cliente em vários através de indicações.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEÚDO -->
+
+<section class="conteudo reveal">
+  <p class="section-label">Conteúdo do e-book</p>
+  <h2>Tudo que você precisa em um lugar só</h2>
+  <div class="lista-conteudo">
+    <div class="item-conteudo"><div class="check">✓</div> Por que vender chinelos é uma das melhores oportunidades do Brasil</div>
+    <div class="item-conteudo"><div class="check">✓</div> Quanto investir e qual retorno esperar já na primeira compra</div>
+    <div class="item-conteudo"><div class="check">✓</div> Fórmula de precificação para nunca vender no prejuízo</div>
+    <div class="item-conteudo"><div class="check">✓</div> Como vender sem experiência — do WhatsApp ao porta a porta</div>
+    <div class="item-conteudo"><div class="check">✓</div> 5 mensagens prontas para copiar e usar agora</div>
+    <div class="item-conteudo"><div class="check">✓</div> Lista exclusiva de fornecedores verificados com contatos reais</div>
+    <div class="item-conteudo"><div class="check">✓</div> Dicas para crescer e criar sua própria marca</div>
+
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+
+<section class="depoimentos reveal">
+  <p class="section-label">Quem já começou</p>
+  <h2>Histórias reais de quem deu o primeiro passo</h2>
+  <div class="grid-depoimentos">
+    <div class="card-depo">
+      <div class="estrelas">★★★★★</div>
+      <p>"Fiquei 2 meses com medo de começar. Quando finalmente comprei os primeiros 20 pares, vendi em 10 dias só pelo WhatsApp. Hoje estou no terceiro pedido e já pago minhas contas com isso."</p>
+      <div class="autor">Camila · <span>29 anos, Recife</span></div>
+    </div>
+    <div class="card-depo">
+      <div class="estrelas">★★★★★</div>
+      <p>"Comecei vendendo pra vizinhas e colegas de trabalho. Em 45 dias já tinha recuperado o investimento e ainda sobrou. O que me surpreendeu foi como é fácil vender algo que todo mundo precisa."</p>
+      <div class="autor">Rodrigo · <span>33 anos, Goiânia</span></div>
+    </div>
+    <div class="card-depo">
+      <div class="estrelas">★★★★★</div>
+      <p>"Sou mãe solo e precisava de uma renda extra sem sair de casa. Vendo pelo WhatsApp nos horários que posso. Não fiquei rica ainda, mas pago o mercado todo mês com isso e tô crescendo."</p>
+      <div class="autor">Priscila · <span>38 anos, Fortaleza</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO -->
+
+<section class="preco reveal">
+  <h2>Invista no seu futuro hoje</h2>
+  <div class="box-preco">
+    <p class="preco-de">De R$ 97,00</p>
+    <p class="preco-por">Por apenas</p>
+    <div class="valor"><sup>R$</sup>35</div>
+    <p class="parcelado">Pagamento único · Acesso vitalício</p>
+    <div class="garantia">
+      <span>🛡️</span>
+      <p><strong>Garantia de 7 dias</strong>Se não gostar por qualquer motivo, devolvemos 100% do seu dinheiro.</p>
+    </div>
+    <a href="SEhttps://dashboard.kiwify.com/" class="cta-btn-2">Comprar Agora por R$ 35,00 →</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="faq reveal">
+  <h2>Dúvidas frequentes</h2>
+
+  <div class="faq-item">
+    <div class="faq-pergunta">Preciso ter experiência para começar?</div>
+    <div class="faq-resposta">Não. O e-book foi feito exatamente para quem está começando do zero. Você vai encontrar um passo a passo claro e direto, sem termos complicados.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-pergunta">Quanto preciso investir para começar?</div>
+    <div class="faq-resposta">Você pode começar com menos de R$500. O e-book mostra como dar os primeiros passos com um lote pequeno e ir crescendo conforme as vendas acontecem.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-pergunta">Vou receber o e-book na hora?</div>
+    <div class="faq-resposta">Sim! Após a confirmação do pagamento pela Kiwify, você recebe o acesso imediatamente no seu e-mail.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-pergunta">Funciona para quem mora em qualquer cidade?</div>
+    <div class="faq-resposta">Sim. Os fornecedores listados enviam para todo o Brasil, e as estratégias de venda funcionam em qualquer lugar — pelo WhatsApp, Instagram ou marketplaces.</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-pergunta">E se eu não gostar?</div>
+    <div class="faq-resposta">Você tem 7 dias de garantia. Se não ficar satisfeito por qualquer motivo, basta solicitar o reembolso e devolvemos 100% do valor pago.</div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+
+<section class="footer-cta reveal">
+  <h2>Comece hoje.<br>Mude amanhã.</h2>
+  <p>Por apenas R$35 você tem acesso a tudo que precisa para dar o primeiro passo rumo à sua independência financeira.</p>
+  <a href="SEhttps://dashboard.kiwify.com/" class="cta-btn-branco">Quero Meu E-book Agora →</a>
+</section>
+
+<footer>
+  <p>© 2026 · @starlevezaoficial · Todos os direitos reservados</p>
+  <p style="margin-top:6px">Ao comprar você concorda com os termos da plataforma Kiwify.</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
+
